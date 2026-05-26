@@ -1,0 +1,21 @@
+
+# Core
+pyyaml>=6.0
+
+# Causal Reasoning
+networkx>=3.1
+
+# Logic Validation
+z3-solver>=4.12
+
+# Reward & Scoring
+numpy>=1.24
+
+# Emotion Simulation (Phase 2)
+# transformers>=4.30
+
+# Peer Learning (Phase 2)
+# torch>=2.0
+
+# Utils
+rich>=13.0

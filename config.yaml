@@ -1,0 +1,64 @@
+
+system:
+  name: "CogniForge"
+  version: "0.2.0"
+  max_iterations: 2
+  iteration_threshold: 0.85
+  data_dir: "data"
+
+modules:
+  causal:
+    enabled: true
+    max_cause_depth: 5
+    confidence_threshold: 0.6
+  logic:
+    enabled: true
+    strict_mode: false
+    contradiction_tolerance: 0.3
+  reward:
+    enabled: true
+    curiosity_weight: 0.4
+    achievement_weight: 0.3
+    coherence_weight: 0.3
+    reward_threshold: 0.5
+  tolerance:
+    enabled: true
+    known_confidence: 0.8
+    unknown_threshold: 0.4
+  intention:
+    enabled: true
+  emotion:
+    enabled: true
+  peer_learning:
+    enabled: true
+
+llm:
+  use_embedding: true
+  model_name: "paraphrase-multilingual-MiniLM-L12-v2"
+  openai:
+    enabled: false
+    api_key: ""
+    model: "gpt-3.5-turbo"
+  ollama:
+    enabled: false
+    host: "http://localhost:11434"
+    model: "qwen2"
+  transformers:
+    enabled: false
+    model_name: "Qwen/Qwen2-0.5B-Instruct"
+
+agents:
+  - id: "analyst"
+    name: "分析师"
+    specialty: "现象"
+  - id: "logician"
+    name: "逻辑师"
+    specialty: "逻辑"
+  - id: "explorer"
+    name: "探索者"
+    specialty: "未知"
+
+logging:
+  level: "INFO"
+  show_thinking_chain: true
+  show_mind_state: true
